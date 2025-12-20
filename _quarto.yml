@@ -6,8 +6,8 @@ website:
   title: "Chaitanya's Blog"
   description: "Technical explorations in ML, RL, and beyond"
   site-url: https://chaitanyaafle.github.io/blog
+  google-analytics: "G-KQRTQ2R8BH"
 
-  
   navbar:
     left:
       - href: index.qmd
@@ -31,6 +31,7 @@ format:
   html:
     theme:
       light: cosmo
+      dark: darkly
     css: assets/css/global.css
     toc: true
     toc-depth: 3
