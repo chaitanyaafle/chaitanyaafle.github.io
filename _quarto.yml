@@ -3,9 +3,10 @@ project:
   output-dir: _site
 
 website:
-  title: "Your Blog Name"
+  title: "Chaitanya's Blog"
   description: "Technical explorations in ML, RL, and beyond"
-  site-url: https://yourusername.github.io/battleship-article
+  site-url: https://chaitanyaafle.github.io/blog
+
   
   navbar:
     left:
@@ -17,9 +18,11 @@ website:
         text: About
     right:
       - icon: github
-        href: https://github.com/yourusername
+        href: https://github.com/chaitanyaafle
       - icon: twitter
-        href: https://twitter.com/yourusername
+        href: https://x.com/ChaitanyaAfle
+      - icon: linkedin
+        href: https://www.linkedin.com/in/chaitanyaafle/
 
   page-footer:
     center: "Made with [Quarto](https://quarto.org)"
