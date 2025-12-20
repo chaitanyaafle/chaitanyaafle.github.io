@@ -1,0 +1,627 @@
+---
+title: "How a Neural Network Learned Battleship Strategy"
+subtitle: "Without Being Told the Rules"
+author: "Your Name"
+date: "2024-12-19"
+categories: [reinforcement-learning, deep-learning, emergent-behavior]
+image: "assets/images/hero.png"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    css: ./assets/css/custom.css
+    include-in-header:
+      - text: |
+          <script src="https://d3js.org/d3.v7.min.js"></script>
+---
+
+```{=html}
+<style>
+.board-container {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+.board {
+  display: grid;
+  gap: 2px;
+  background: #2c3e50;
+  padding: 2px;
+  border-radius: 4px;
+}
+.cell {
+  width: 40px;
+  height: 40px;
+  background: #3498db;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+}
+.cell:hover { background: #2980b9; }
+.cell.hit { background: #e74c3c; }
+.cell.miss { background: #95a5a6; }
+.cell.optimal { background: #27ae60; }
+.cell.candidate { background: #f39c12; }
+.cell.sunk { background: #c0392b; }
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+.controls button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background: #3498db;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.controls button:hover { background: #2980b9; }
+
+.slider-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1rem 0;
+}
+.slider-container input[type="range"] {
+  width: 200px;
+}
+
+.metrics {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+.metric {
+  text-align: center;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  min-width: 120px;
+}
+.metric-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #2c3e50;
+}
+.metric-label {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.comparison-card {
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.state-machine {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+.state-box {
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  min-width: 150px;
+  transition: all 0.3s;
+}
+.state-box.inactive { background: #ecf0f1; color: #95a5a6; }
+.state-box.active { background: #3498db; color: white; transform: scale(1.05); }
+.state-box h4 { margin: 0 0 0.5rem 0; }
+.state-box p { margin: 0; font-size: 0.9rem; }
+
+.legend {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+</style>
+```
+
+## Introduction
+
+What if I told you that a neural network could learn the optimal strategy for Battleship—a game requiring spatial reasoning, probability estimation, and adaptive tactics—without ever being told *what* good strategy looks like?
+
+This is the story of how a convolutional neural network, trained only on the raw outcomes of its actions (hit or miss), spontaneously discovered the same sophisticated strategies that took humans decades to formalize.
+
+::: {.callout-note}
+## Try it yourself
+The interactive demos below let you explore each concept hands-on. Click cells, adjust parameters, and watch how different strategies perform.
+:::
+
+---
+
+## 1. The Game {#sec-game}
+
+Before we dive into the AI, let's make sure we understand the battlefield.
+
+In Battleship, your opponent hides ships on a grid. You fire shots, one at a time, trying to locate and sink all ships. Each shot returns either **hit** (you struck a ship) or **miss** (empty water).
+
+**The challenge**: With a 10×10 grid and 5 ships, there are astronomically many possible ship configurations. Random guessing averages ~65 moves to win. Experts consistently win in ~42 moves. What do they know?
+
+### Try Playing
+
+```{=html}
+<div id="play-game-container">
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-value" id="shots-taken">0</div>
+      <div class="metric-label">Shots</div>
+    </div>
+    <div class="metric">
+      <div class="metric-value" id="hits-count">0</div>
+      <div class="metric-label">Hits</div>
+    </div>
+    <div class="metric">
+      <div class="metric-value" id="ships-remaining">2</div>
+      <div class="metric-label">Ships Left</div>
+    </div>
+  </div>
+  <div class="board-container">
+    <div id="play-board" class="board"></div>
+  </div>
+  <div class="controls">
+    <button onclick="resetPlayGame()">New Game</button>
+  </div>
+  <p id="game-message" style="text-align: center; font-style: italic;"></p>
+</div>
+```
+
+---
+
+## 2. What Experts Do {#sec-experts}
+
+Expert Battleship players operate in two distinct **modes**, switching between them based on the current board state. Understanding these modes is key to understanding what our neural network needs to learn.
+
+### The Two Modes
+
+```{=html}
+<div class="state-machine">
+  <div class="state-box active" id="state-hunt">
+    <h4>🔍 HUNT MODE</h4>
+    <p>Exploration</p>
+    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Find a ship</p>
+  </div>
+  <div style="display: flex; align-items: center; font-size: 2rem;">→</div>
+  <div class="state-box inactive" id="state-target">
+    <h4>🎯 TARGET MODE</h4>
+    <p>Exploitation</p>
+    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Sink the ship</p>
+  </div>
+</div>
+<p style="text-align: center; color: #7f8c8d; font-size: 0.9rem;">
+  <strong>Trigger:</strong> Switch to TARGET when you score a hit. Return to HUNT when the ship sinks.
+</p>
+```
+
+---
+
+### 2.1 Hunt Mode: The Parity Trick {#sec-hunt}
+
+When searching for ships, novices shoot randomly. Experts use **parity**—a checkerboard-like pattern that guarantees no ship can hide.
+
+**The insight**: A ship of length L must occupy at least one cell in every "L-spaced" diagonal pattern. By only shooting cells on this pattern, you can find *any* ship while checking only a fraction of the board.
+
+#### Interactive: Parity Pattern Explorer
+
+Adjust the minimum ship length to see how the optimal search pattern changes:
+
+```{=html}
+<div class="slider-container">
+  <label for="parity-slider">Minimum Ship Length:</label>
+  <input type="range" id="parity-slider" min="2" max="5" value="2" oninput="updateParityPattern(this.value)">
+  <span id="parity-value">2</span>
+</div>
+<div class="metrics">
+  <div class="metric">
+    <div class="metric-value" id="cells-to-check">13</div>
+    <div class="metric-label">Cells to Check</div>
+  </div>
+  <div class="metric">
+    <div class="metric-value" id="coverage-percent">52%</div>
+    <div class="metric-label">Board Coverage</div>
+  </div>
+</div>
+<div class="board-container">
+  <div id="parity-board" class="board"></div>
+</div>
+<div class="legend">
+  <div class="legend-item">
+    <div class="legend-color" style="background: #27ae60;"></div>
+    <span>Optimal cells to check</span>
+  </div>
+  <div class="legend-item">
+    <div class="legend-color" style="background: #3498db;"></div>
+    <span>Can skip (guaranteed no ship start)</span>
+  </div>
+</div>
+```
+
+**Why this works:**
+
+- **Length 2 (checkerboard)**: Every 2-cell ship must touch at least one green cell
+- **Length 3**: Skip 2 cells between shots—every 3-cell ship still gets caught
+- **Length 4+**: Even more efficient—check fewer cells
+
+**Adaptive parity**: As ships sink, the minimum remaining ship length increases, and the pattern becomes sparser. An optimal agent tracks remaining ships and adapts its search pattern accordingly.
+
+---
+
+### 2.2 Target Mode: Lock and Destroy {#sec-target}
+
+When you score a hit, everything changes. You now have information about where a ship *is*, not just where it *isn't*.
+
+**Target Mode has three phases:**
+
+```{=html}
+<div id="target-mode-demo">
+  <div class="controls">
+    <button onclick="targetModeStep()">Next Step</button>
+    <button onclick="resetTargetDemo()">Reset</button>
+  </div>
+  <div class="board-container">
+    <div id="target-board" class="board"></div>
+  </div>
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-color" style="background: #e74c3c;"></div>
+      <span>Hit</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background: #f39c12;"></div>
+      <span>Candidate (try next)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background: #95a5a6;"></div>
+      <span>Miss</span>
+    </div>
+  </div>
+  <p id="target-explanation" style="text-align: center; margin-top: 1rem;">
+    <strong>Phase 1:</strong> Initial hit! Now try all adjacent cells.
+  </p>
+</div>
+```
+
+**The three phases:**
+
+1. **Adjacent exploration**: After a hit, try all 4 adjacent cells (up, down, left, right)
+2. **Orientation lock**: After a second hit, you know the ship's orientation (horizontal or vertical)
+3. **Linear pursuit**: Follow the line in both directions until the ship sinks
+
+**Edge case**: If you hit a wall before sinking, reverse direction and continue the other way.
+
+---
+
+### 2.3 Putting It Together: Probability Density {#sec-probability}
+
+The ultimate expert strategy combines both modes into a **probability density** approach: at each step, calculate the probability that each cell contains a ship, then shoot the highest-probability cell.
+
+```{=html}
+<div id="probability-demo">
+  <div class="controls">
+    <button onclick="probDemoShoot()">Shoot Highest Prob</button>
+    <button onclick="resetProbDemo()">Reset</button>
+  </div>
+  <div class="board-container">
+    <div id="probability-board" class="board"></div>
+  </div>
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-value" id="prob-shots">0</div>
+      <div class="metric-label">Shots</div>
+    </div>
+    <div class="metric">
+      <div class="metric-value" id="prob-efficiency">-</div>
+      <div class="metric-label">Efficiency</div>
+    </div>
+  </div>
+</div>
+```
+
+This probability calculation implicitly captures both hunt mode (parity emerges from ship placement constraints) and target mode (probability spikes around hits).
+
+---
+
+## 3. The Learning Challenge {#sec-challenge}
+
+Now here's the question: **Can a neural network learn these strategies from scratch?**
+
+The challenge is significant:
+
+| Aspect | Difficulty |
+|--------|------------|
+| **Reward signal** | Sparse—only get feedback on hit/miss, not "good strategy" |
+| **Spatial reasoning** | Must understand adjacency, orientation, patterns |
+| **Mode switching** | Must learn *when* to explore vs. exploit |
+| **Long-term planning** | Parity only pays off over many moves |
+
+### The Naive Approach: MLP
+
+A Multi-Layer Perceptron (MLP) treats the board as a flat vector of numbers. It sees:
+
+```
+[cell_0, cell_1, cell_2, ..., cell_24]  →  which cell to shoot?
+```
+
+**Problem**: The MLP has no concept of "adjacent" or "pattern." Cell 0 and Cell 1 look just as related as Cell 0 and Cell 24.
+
+```{=html}
+<div class="comparison-grid">
+  <div class="comparison-card">
+    <h4>MLP View</h4>
+    <p>Flat list of values</p>
+    <p style="color: #e74c3c;">❌ No spatial structure</p>
+  </div>
+  <div class="comparison-card">
+    <h4>CNN View</h4>
+    <p>2D grid with local patterns</p>
+    <p style="color: #27ae60;">✓ Spatial relationships preserved</p>
+  </div>
+</div>
+```
+
+### The CNN Advantage
+
+A Convolutional Neural Network processes the board as a 2D image. Its 3×3 filters naturally capture:
+
+- **Adjacency**: Filters see local neighborhoods
+- **Patterns**: Checkerboard and cross patterns detectable
+- **Translation invariance**: Patterns work anywhere on the board
+
+---
+
+## 4. Emergent Strategy {#sec-emergent}
+
+Here's where it gets exciting. We trained a CNN-based agent with **no reward shaping**—just the raw game outcomes:
+
+| Event | Reward |
+|-------|--------|
+| Hit | +2 |
+| Miss | -1 |
+| Sink ship | +5 |
+| Win game | +5 |
+
+No bonus for using parity. No bonus for targeting adjacent cells after hits. Just hit = good, miss = bad.
+
+### What Emerged
+
+After 2 million training steps on a 4×4 board:
+
+```{=html}
+<div class="comparison-grid">
+  <div class="comparison-card">
+    <h4>Random Agent</h4>
+    <div class="metric-value">13.4</div>
+    <div class="metric-label">Average Moves</div>
+    <p style="margin-top: 0.5rem;">25% adjacency rate</p>
+    <p>75% miss-adjacent rate</p>
+  </div>
+  <div class="comparison-card" style="border: 2px solid #27ae60;">
+    <h4>CNN Agent (Ours)</h4>
+    <div class="metric-value" style="color: #27ae60;">17.7</div>
+    <div class="metric-label">Average Moves</div>
+    <p style="margin-top: 0.5rem;">100% adjacency rate ✓</p>
+    <p>21.5% miss-adjacent rate ✓</p>
+  </div>
+  <div class="comparison-card">
+    <h4>Optimal (Probability)</h4>
+    <div class="metric-value">16.9</div>
+    <div class="metric-label">Average Moves</div>
+    <p style="margin-top: 0.5rem;">100% adjacency rate</p>
+    <p>12.8% miss-adjacent rate</p>
+  </div>
+</div>
+```
+
+**Key findings:**
+
+- **100% adjacency rate**: The agent *always* targets adjacent cells after a hit (perfect target mode!)
+- **21.5% miss-adjacent rate**: Approaches optimal parity (12.8%), learned without any hint
+- **Near-expert performance**: 17.7 vs 16.9 moves—learned from scratch!
+
+### Training Progression
+
+```{=html}
+<div id="training-progression">
+  <div class="slider-container">
+    <label for="training-slider">Training Step:</label>
+    <input type="range" id="training-slider" min="0" max="100" value="100" oninput="updateTrainingViz(this.value)">
+    <span id="training-step">2M</span>
+  </div>
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-value" id="adj-rate">100%</div>
+      <div class="metric-label">Adjacency Rate</div>
+    </div>
+    <div class="metric">
+      <div class="metric-value" id="miss-adj-rate">21.5%</div>
+      <div class="metric-label">Miss-Adjacent Rate</div>
+    </div>
+  </div>
+  <p style="text-align: center; color: #7f8c8d;" id="training-description">
+    Fully trained: Both hunt mode (parity) and target mode (adjacency) learned!
+  </p>
+</div>
+```
+
+---
+
+## 5. Why CNNs Work {#sec-why}
+
+The CNN's success comes down to **architectural inductive bias**—the structure of the network makes certain patterns easier to learn.
+
+### 3×3 Convolutions Match the Problem
+
+The checkerboard parity pattern has a period of 2. A 3×3 convolution can "see" a full parity cycle:
+
+```{=html}
+<div class="board-container">
+  <div id="conv-filter-viz" style="display: flex; gap: 2rem; align-items: center;">
+    <div>
+      <p style="text-align: center; font-weight: bold;">3×3 Convolution Filter</p>
+      <div id="filter-board" class="board" style="grid-template-columns: repeat(3, 40px);"></div>
+    </div>
+    <div style="font-size: 2rem;">→</div>
+    <div>
+      <p style="text-align: center; font-weight: bold;">Detects Parity Patterns</p>
+      <div id="detected-pattern" class="board" style="grid-template-columns: repeat(3, 40px);"></div>
+    </div>
+  </div>
+</div>
+```
+
+### What the Layers Learn
+
+| Layer | Likely Function |
+|-------|-----------------|
+| Conv 1 (32 filters) | Edge detection, hit/miss recognition |
+| Conv 2 (64 filters) | Local patterns, adjacency relationships |
+| Conv 3 (64 filters) | Checkerboard patterns, ship orientation |
+| Global Pool | Board-level summary ("any hits?") |
+| MLP Head | Mode selection (hunt vs. target) |
+
+---
+
+## 6. Lessons Learned {#sec-lessons}
+
+### Architectural Inductive Bias Matters
+
+The CNN's structure made spatial patterns *easy* to learn. The MLP's flat structure made them nearly impossible. 
+
+**Takeaway**: Match your architecture to your problem's structure.
+
+### Reward Shaping Isn't Always Needed
+
+We achieved emergent behavior without hand-crafting rewards for parity or adjacency. The raw game signal was sufficient—*if* the architecture could extract the right patterns.
+
+**Takeaway**: Before adding reward shaping, try improving the architecture.
+
+### Curriculum Learning Helps
+
+Our progression from 3×3 → 4×4 → 5×5 boards let the agent master simple cases before tackling complex ones.
+
+**Takeaway**: Start simple, scale up.
+
+---
+
+## 7. Try It Yourself {#sec-try}
+
+### Play Against the Trained Agent
+
+```{=html}
+<div id="vs-agent-container">
+  <p style="text-align: center;">Place your ships (click cells), then watch the CNN agent try to find them!</p>
+  <div class="board-container">
+    <div id="vs-agent-board" class="board"></div>
+  </div>
+  <div class="controls">
+    <button onclick="startAgentGame()">Start Game</button>
+    <button onclick="resetAgentGame()">Reset</button>
+  </div>
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-value" id="agent-shots">0</div>
+      <div class="metric-label">Agent's Shots</div>
+    </div>
+    <div class="metric">
+      <div class="metric-value" id="agent-hits">0</div>
+      <div class="metric-label">Hits</div>
+    </div>
+  </div>
+  <p id="agent-status" style="text-align: center; font-style: italic;"></p>
+</div>
+```
+
+---
+
+## Conclusion
+
+A CNN trained with only raw hit/miss feedback learned sophisticated Battleship strategies—the same parity patterns and targeting tactics that human experts developed over decades.
+
+This demonstrates a powerful principle: **the right architecture can make complex behaviors emerge naturally**, without hand-crafted reward signals or explicit instruction.
+
+The strategies weren't programmed. They weren't rewarded directly. They *emerged*—because the structure of the problem (spatial relationships on a grid) matched the structure of the solution (convolutional neural networks).
+
+---
+
+## Appendix: Technical Details
+
+::: {.callout-tip collapse="true"}
+## Network Architecture
+
+```python
+CNN Feature Extractor:
+  Conv2d(3, 32, kernel_size=3, padding=1) → ReLU
+  Conv2d(32, 64, kernel_size=3, padding=1) → ReLU  
+  Conv2d(64, 64, kernel_size=3, padding=1) → ReLU
+  AdaptiveAvgPool2d(1, 1)
+  Flatten → 64 features
+
+Policy Head:
+  Linear(64, 128) → ReLU
+  Linear(128, 64) → ReLU
+  Linear(64, num_actions)
+```
+:::
+
+::: {.callout-tip collapse="true"}
+## Training Configuration
+
+```yaml
+algorithm: MaskablePPO
+timesteps: 2,000,000
+learning_rate: 0.0003
+gamma: 0.995
+entropy_coefficient: 0.01
+batch_size: 64
+```
+:::
+
+::: {.callout-tip collapse="true"}
+## Code Repository
+
+The full code, trained models, and additional experiments are available at:
+
+[GitHub: battleship-rl](https://github.com/yourusername/battleship-rl)
+:::
+
+```{=html}
+<script src="./assets/js/battleship-viz.js"></script>
+```

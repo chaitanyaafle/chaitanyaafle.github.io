@@ -1,0 +1,31 @@
+---
+title: "Welcome"
+---
+
+# Hi, I'm [Your Name]
+
+I write about machine learning, reinforcement learning, and the occasional deep dive into interesting problems.
+
+## Latest Articles
+
+::: {#latest-posts}
+:::
+
+```{=html}
+<div class="featured-post">
+  <h3><a href="posts/battleship-rl/">How a Neural Network Learned Battleship Strategy</a></h3>
+  <p class="post-meta">December 2024 · Reinforcement Learning</p>
+  <p>A CNN agent discovers optimal hunt and target modes without being told the rules—through pure trial and error.</p>
+  <a href="posts/battleship-rl/" class="read-more">Read more →</a>
+</div>
+```
+
+## Topics I Write About
+
+- **Reinforcement Learning** – Emergent behavior, curriculum learning, architectural inductive biases
+- **Deep Learning** – CNNs, attention mechanisms, interpretability
+- **Interactive Explanations** – Making complex ideas tangible through visualization
+
+---
+
+*Want to chat? Find me on [Twitter](https://twitter.com/yourusername) or [GitHub](https://github.com/yourusername).*

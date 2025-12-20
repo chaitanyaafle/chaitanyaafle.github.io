@@ -1,0 +1,65 @@
+/* Global styles for the blog */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  line-height: 1.7;
+  color: #2c3e50;
+}
+
+/* Featured post card on homepage */
+.featured-post {
+  background: linear-gradient(135deg, #f8f9fa 0%, #ecf0f1 100%);
+  padding: 2rem;
+  border-radius: 12px;
+  margin: 2rem 0;
+  border-left: 4px solid #3498db;
+}
+
+.featured-post h3 {
+  margin-top: 0;
+}
+
+.featured-post h3 a {
+  color: #2c3e50;
+  text-decoration: none;
+}
+
+.featured-post h3 a:hover {
+  color: #3498db;
+}
+
+.post-meta {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.read-more {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #3498db;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.read-more:hover {
+  text-decoration: underline;
+}
+
+/* Post listing */
+.quarto-listing {
+  margin-top: 2rem;
+}
+
+/* Navigation */
+.navbar {
+  border-bottom: 1px solid #ecf0f1;
+}
+
+/* Footer */
+.page-footer {
+  margin-top: 4rem;
+  padding: 2rem 0;
+  border-top: 1px solid #ecf0f1;
+  color: #7f8c8d;
+}

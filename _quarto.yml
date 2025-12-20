@@ -1,0 +1,37 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Your Blog Name"
+  description: "Technical explorations in ML, RL, and beyond"
+  site-url: https://yourusername.github.io/battleship-article
+  
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: posts.qmd
+        text: Articles
+      - href: about.qmd
+        text: About
+    right:
+      - icon: github
+        href: https://github.com/yourusername
+      - icon: twitter
+        href: https://twitter.com/yourusername
+
+  page-footer:
+    center: "Made with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: cosmo
+    css: assets/css/global.css
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    code-tools: true
+    anchor-sections: true
+    smooth-scroll: true
