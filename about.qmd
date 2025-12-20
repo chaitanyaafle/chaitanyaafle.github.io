@@ -16,6 +16,7 @@ I write about machine learning, reinforcement learning, and interesting technica
 
 ### Connect
 
-- [GitHub](https://github.com/yourusername)
-- [Twitter](https://twitter.com/yourusername)
-- [Email](mailto:your@email.com)
+- [GitHub](https://github.com/chaitanyaafle)
+- [Twitter](https://x.com/ChaitanyaAfle)
+- [LinkedIn](https://www.linkedin.com/in/chaitanyaafle/)
+- [Email](mailto:aflechaitanya@gmail.com)

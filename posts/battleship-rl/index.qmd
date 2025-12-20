@@ -619,7 +619,7 @@ batch_size: 64
 
 The full code, trained models, and additional experiments are available at:
 
-[GitHub: battleship-rl](https://github.com/yourusername/battleship-rl)
+[GitHub: battleship-rl](https://github.com/chaitanyaafle/battleships)
 :::
 
 ```{=html}

@@ -2,7 +2,7 @@
 title: "Welcome"
 ---
 
-# Hi, I'm [Your Name]
+# Hi, I'm Chaitanya
 
 I write about machine learning, reinforcement learning, and the occasional deep dive into interesting problems.
 
@@ -28,4 +28,4 @@ I write about machine learning, reinforcement learning, and the occasional deep 
 
 ---
 
-*Want to chat? Find me on [Twitter](https://twitter.com/yourusername) or [GitHub](https://github.com/yourusername).*
+*Want to chat? Find me on [Twitter](https://x.com/ChaitanyaAfle), [GitHub](https://github.com/chaitanyaafle), or [email me](mailto:aflechaitanya@gmail.com).*
