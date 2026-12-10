@@ -7,7 +7,7 @@ project:
     - "!README.md"
   resources:
     - "projects/*/demo/**"
-    - "cv/*.pdf"
+    - "cv/cv.pdf"
 
 website:
   title: "Chaitanya Afle"

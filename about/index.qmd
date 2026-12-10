@@ -1,15 +1,15 @@
 ---
 title: "About"
-description: "About Chaitanya Afle, an ML researcher with a physics PhD working on LLM post-training, deep RL and LLM safety."
+description: "About Chaitanya Afle, an AI scientist with a physics PhD working on LLM post-training, reinforcement learning and evaluation."
 aliases:
   - ../blog/about.html
 ---
 
-I'm a machine learning researcher with a PhD in physics. At The Bank of New York Mellon I build production ML systems: time-series forecasting, anomaly detection, deep RL for optimization, and LLM agents.
+I'm an AI scientist with a PhD in physics. I train, evaluate and ship language models. I'm a Senior AI Scientist at Cranium AI, where I post-train open-weight LLMs and build the evaluation framework for detecting AI assets in enterprise codebases. Before that, I spent three years at The Bank of New York Mellon building production ML: time-series forecasting, anomaly detection, deep RL for optimization, and LLM agents.
 
-My PhD at Syracuse University was in astrophysics data analysis. I worked on Bayesian parameter estimation, deep learning and signal processing for astrophysical signals, which led to 7 papers in Physical Review journals (see [Research](../research/index.qmd)). Before that, I did an MS-BS dual degree in physics at IISER Pune.
+My PhD at Syracuse University was in astrophysics data analysis. I worked on Bayesian inference, deep learning and signal processing, which led to 6 peer-reviewed journal articles (see [Research](../research/index.qmd)). Before that, I did an MS-BS dual degree in physics at IISER Pune.
 
-These days I'm most interested in LLM post-training (SFT and GRPO), reinforcement learning, and LLM safety and uncertainty quantification. My side projects include an [uncertainty-aware safety monitor](../projects/hedgehog/index.qmd) and RL agents that [learn Battleship strategy on their own](../blog/posts/battleship-rl/index.qmd).
+In my own research, I study what RL with verifiable rewards actually does to small reasoning models: training dynamics, weight-space structure and model merging. I'm also interested in calibrated uncertainty for LLM safety. Some side projects: an [uncertainty-aware safety monitor](../projects/hedgehog/index.qmd), and RL agents that [learn Battleship strategy on their own](../blog/posts/battleship-rl/index.qmd).
 
 ## This site
 

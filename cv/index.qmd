@@ -1,27 +1,40 @@
 ---
 title: "CV"
-description: "CV of Chaitanya Afle: ML researcher with a physics PhD, working on LLM post-training, deep RL, and LLM safety."
+description: "CV of Chaitanya Afle: AI scientist with a physics PhD working on LLM post-training, reinforcement learning and evaluation."
 ---
 
-<!-- Source: chaitanyaafle/resume resume.tex (Jan 2026). cv.pdf is built from it with the phone number removed. -->
+<!-- Source: resume_ChaitanyaAfle.pdf (Oct 2026). cv.pdf is built from cv/cv.tex, the same content without the phone number. -->
 
 [Download PDF](cv.pdf){.btn .btn-primary .btn-sm} [Google Scholar](https://scholar.google.com/citations?user=svQEVSEAAAAJ&hl=en){.btn .btn-outline-secondary .btn-sm} [LinkedIn](https://www.linkedin.com/in/chaitanyaafle/){.btn .btn-outline-secondary .btn-sm}
 
-ML researcher with a physics PhD, building production ML systems in finance. Hands-on experience with LLM post-training (SFT/GRPO), deep RL, and time-series forecasting at scale. Now focused on LLM safety and uncertainty quantification.
+**AI Scientist · LLM post-training, reinforcement learning and evaluation**
+
+AI scientist with a physics PhD who trains, evaluates and ships language models. Hands-on with LLM post-training (LoRA, SFT, GRPO), RL with verifiable rewards, large-scale benchmark design, and mechanistic analysis of training dynamics. Replaced a production API model with a self-hosted fine-tuned model at 10% of the cost. 6 peer-reviewed journal articles, 1,000+ citations.
 
 ## Experience
 
 ::: {.cv-entry}
-[Machine Learning Researcher]{.cv-role} [Jul 2023 – present]{.cv-date}
+[Senior AI Scientist]{.cv-role} [Jun 2026 – present]{.cv-date}
+
+[Cranium AI, Inc., Remote]{.cv-org}
+
+- Post-trained LoRA adapters on open-weight LLMs to replace the production API-based AI asset detector: +4 F1 over the production system at about 10% of the API inference cost, enabling fully self-hosted, vendor-independent deployment.
+- Rebuilt the detection evaluation framework, scaling the benchmark 50× (to about 50K samples) beyond its original Python-only scope. The language- and asset-agnostic design extends to new programming languages and AI asset types without re-architecture.
+- Defined the company's AI asset taxonomy for enterprise codebases (models, agents, prompts, tools, datasets), now the reference schema for the next generation of products.
+- Prototyped a deterministic, GPU-free Code Property Graph detector as a fully in-house alternative to model-based detection: high-precision signals that complement the self-hosted LLM's recall in a hybrid pipeline.
+:::
+
+::: {.cv-entry}
+[Vice President, Full Stack Developer]{.cv-role} [Jul 2023 – May 2026]{.cv-date}
 
 [The Bank of New York Mellon, Orlando, FL]{.cv-org}
 
-- Built a Treasury market stress indicator that tracks correlation shifts in repo positions and attributes stress to specific market factors, with daily LLM-summarized reports for senior leadership.
 - Applied deep RL with graph neural networks to steer Mixed Integer Programming (MIP) presolving, for a 25% speedup on optimization benchmarks.
+- Built LLM agents (GPT-4, o1) for JIRA workflow tracking and SharePoint retrieval and QA over internal knowledge bases, serving 100+ requests a day.
 - Built an anomaly detection pipeline over 100k+ daily time-series signals, saving 16+ hours of manual review and surfacing $50M+ in previously undetected risk exposure.
-- Trained LSTM/GRU networks for multi-horizon Treasury yield forecasting (1 day to 3 months). In production: clients use the predictions to choose between overnight and longer-term repos.
-- Led model governance for 5 AI systems: documentation, architecture diagrams, accuracy testing protocols and methodology reviews, presented to internal governance boards.
-- Built LLM agents (GPT-4, o1): a JIRA agent that tracks ticket status and completion rates, and a SharePoint RAG agent for document retrieval, serving 100+ requests a day.
+- Trained LSTM/GRU networks for multi-horizon Treasury yield forecasting (1 day to 3 months), deployed in production for client repo-tenor decisions.
+- Built a Treasury market stress indicator that tracks correlation shifts in repo positions, with factor attribution and daily LLM-summarized reports for senior leadership.
+- Led model governance for 5 AI systems: evaluation and accuracy-testing protocols, methodology reviews, and presentations to internal governance boards.
 :::
 
 ::: {.cv-entry}
@@ -29,37 +42,38 @@ ML researcher with a physics PhD, building production ML systems in finance. Han
 
 [Syracuse University, Syracuse, NY]{.cv-org}
 
-- [7 peer-reviewed publications](../research/index.qmd) in Physical Review journals (500+ citations, h-index 8), on Bayesian parameter estimation, deep learning and signal processing of astrophysical signals.
-- Developed a spectrogram method for extracting power from stochastic signals in noise, using optimized windowing and experimental design to measure signal power along specific tracks. Published in Physical Review D.
-- Developed CNN-based signal detection for noisy time series within a Bayesian inference framework, using nested sampling and principal component analysis to extract physical parameters.
-- Built scalable data-generation and training pipelines with Docker and OpenMPI across 500+ compute nodes, for a 200× speedup in workflows.
+- [6 peer-reviewed journal articles](../research/index.qmd) (4 first-authored) in Physical Review D, Classical and Quantum Gravity, and IEEE Computing in Science & Engineering, plus 2 white papers and 2 first-authored conference abstracts (1,000+ citations, h-index 8). Focus: Bayesian inference, deep learning and signal processing.
+- Developed CNN-based signal detection for noisy time series within a Bayesian inference framework, using nested sampling and PCA to extract physical parameters.
+- Built and optimized distributed data-generation and training pipelines with Docker and OpenMPI across 500+ compute nodes, for a 200× speedup in workflows.
+- Developed a spectrogram method for extracting power from stochastic signals in noise via optimized windowing and experimental design. Published in Physical Review D.
 - Led a collaboration of 10+ scientists validating Bayesian analysis of X-ray time series from NASA's NICER mission.
 :::
 
-## Research projects
+## Independent research
+
+::: {.cv-entry}
+[Mechanistic analysis and curriculum design for RLVR]{.cv-role} [Jan 2026 – present]{.cv-date}
+
+[PyTorch · TransformerLens]{.cv-org}
+
+- Characterized GRPO/RLVR training dynamics in small reasoning LMs (Qwen2.5/Qwen3, 3B–8B; 10 verifiable-reward tasks; about 600 GPU-hours) with a 400-cell cross-scale transfer matrix. RLVR degrades 36% of task pairs, and learning rate, not model scale, dominates outcomes.
+- Led SVD-based weight-space analysis of GRPO task vectors, showing that updates preserve the weight spectrum and localize to specific layer types. Turned this into a model-merging recipe that was lossless on 40 of 48 cells across a 19-pair study.
+- [Project page](../projects/rlvr-analysis/index.qmd)
+:::
 
 ::: {.cv-entry}
 [Structured reasoning via reinforcement learning]{.cv-role} [JAX · Tunix · TPU]{.cv-date}
 
 - SFT + GRPO pipeline that trains Gemma to follow structured output formats, with 100% compliance on a held-out test set.
-- Reward functions with automated verifiers for math and coding correctness, balanced against format and reasoning quality for open-ended tasks; 8,974 training examples from procedural generation and LLM-assisted curation.
+- Reward functions with automated verifiers for math and coding correctness, and an evaluation suite spanning reasoning quality, format compliance and task performance. Trained on 8,974 LLM-assisted synthetic examples.
 - [Project page](../projects/structured-reasoning/index.qmd) · [Code](https://github.com/chaitanyaafle/tunix-hackathon)
 :::
 
 ::: {.cv-entry}
 [Hedgehog: uncertainty-aware LLM safety monitor]{.cv-role} [PyTorch · TransformerLens]{.cv-date}
 
-- Safety monitor combining conformal prediction with activation-based anomaly detection to give calibrated uncertainty estimates for LLM outputs.
-- 43% baseline accuracy on SafetyBench (11K samples, 7 safety domains) with Gemma-2-9b-it; implementing coverage-guaranteed prediction sets for deployment.
+- Combines conformal prediction with activation-based anomaly detection to give calibrated, coverage-guaranteed uncertainty estimates for LLM outputs. Evaluated on SafetyBench (11K samples, 7 safety domains) with Gemma-2-9b-it.
 - [Project page](../projects/hedgehog/index.qmd) · [Code](https://github.com/chaitanyaafle/hedgehog)
-:::
-
-::: {.cv-entry}
-[Battleship AI agent]{.cv-role} [Python · Stable-Baselines3 · PyTorch]{.cv-date}
-
-- Prompt-engineered small language models (Qwen2-1.5B) for spatial reasoning, closing 43% of the gap between random and expert baselines zero-shot.
-- Benchmarked LLM agents against CNN-RL baselines (MaskablePPO) on sample efficiency, compute cost and emergent strategy; both reached near-expert play (17–18 moves vs. 16.9 for the expert).
-- [Project page](../projects/battleships/index.qmd) · [Write-up](../blog/posts/battleship-rl/index.qmd) · [Code](https://github.com/chaitanyaafle/battleships)
 :::
 
 ## Education
@@ -78,7 +92,11 @@ ML researcher with a physics PhD, building production ML systems in finance. Han
 
 ## Skills
 
+- **Methods:** LLM post-training (LoRA, SFT, GRPO/RLVR), reward design and verifiers, reinforcement learning, benchmark and evaluation design, synthetic data generation, model merging, mechanistic interpretability, uncertainty quantification, conformal prediction, Bayesian inference
+- **ML/DL:** PyTorch, JAX, Hugging Face, TensorFlow, scikit-learn, TransformerLens
 - **Languages:** Python, C++, SQL
-- **ML/DL:** PyTorch, JAX, Hugging Face, TensorFlow, scikit-learn
-- **Methods:** LLM training (SFT/GRPO), reinforcement learning, Bayesian inference, prompt engineering
-- **Systems:** distributed training (500+ nodes), model evaluation and benchmarking, ML governance
+- **Systems:** distributed training and HPC (500+ nodes, OpenMPI, Docker), TPU training, Code Property Graphs
+
+## Service
+
+- **Peer review:** Journal of Open Source Software (3 reviews completed)

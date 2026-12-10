@@ -1,6 +1,6 @@
 ---
 title: "Research"
-description: "Research and publications of Chaitanya Afle: Bayesian inference, deep learning and signal processing for astrophysics; now LLM post-training, RL and LLM safety."
+description: "Research and publications of Chaitanya Afle: RL with verifiable rewards, LLM post-training and evaluation; previously Bayesian inference and deep learning for astrophysics."
 ---
 
 <!--
@@ -17,7 +17,12 @@ and replace the callout below with:
 
 ## Current interests
 
-LLM post-training (SFT and GRPO), deep reinforcement learning, and LLM safety, in particular calibrated uncertainty for model outputs. Related projects: [Hedgehog](../projects/hedgehog/index.qmd), [structured reasoning via RL](../projects/structured-reasoning/index.qmd), and [Battleship agents](../projects/battleships/index.qmd).
+LLM post-training (LoRA, SFT, GRPO), reinforcement learning with verifiable rewards, benchmark and evaluation design, and mechanistic analysis of training dynamics, plus calibrated uncertainty for LLM safety. Related projects:
+
+- [Mechanistic analysis of RLVR](../projects/rlvr-analysis/index.qmd): how RLVR transfers across tasks, and what it does in weight space.
+- [Structured reasoning via RL](../projects/structured-reasoning/index.qmd)
+- [Hedgehog](../projects/hedgehog/index.qmd)
+- [Battleship agents](../projects/battleships/index.qmd)
 
 ## PhD research
 
@@ -30,7 +35,9 @@ My PhD in physics at Syracuse University (2017–2023) covered Bayesian paramete
 
 ## Publications
 
-7 peer-reviewed papers in Physical Review journals, with 500+ citations (h-index 8). The full list is on [Google Scholar](https://scholar.google.com/citations?user=svQEVSEAAAAJ&hl=en).
+6 peer-reviewed journal articles (4 first-authored) in Physical Review D, Classical and Quantum Gravity, and IEEE Computing in Science & Engineering, plus 2 white papers and 2 first-authored conference abstracts. 1,000+ citations, h-index 8. The full list is on [Google Scholar](https://scholar.google.com/citations?user=svQEVSEAAAAJ&hl=en).
+
+I also review for the Journal of Open Source Software.
 
 ::: {.callout-note .todo}
 **To fill in:** a BibTeX export of your publications (`research/publications.bib`) so the full list renders here.

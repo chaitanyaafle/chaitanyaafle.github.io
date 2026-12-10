@@ -1,14 +1,15 @@
 ---
 title: "Structured Reasoning via RL"
 description: "An SFT + GRPO pipeline in JAX/Tunix on TPU that trains Gemma to reason in a structured output format, with verifier-based rewards."
-order: 3
+order: 4
 categories: [llm, reinforcement-learning, post-training]
 ---
 
 A post-training pipeline, built with JAX and Tunix on TPU, that teaches Gemma to reason in a fixed structured output format.
 
 - **SFT, then GRPO.** Supervised fine-tuning teaches the format, and GRPO then optimizes against rewards. The result is 100% format compliance on a held-out test set.
-- **Rewards.** Automated verifiers check math and coding answers for correctness. These checks are balanced against format and reasoning-quality rewards for open-ended tasks.
-- **Data.** 8,974 training examples, from procedural generation and LLM-assisted curation.
+- **Rewards.** Automated verifiers check math and coding answers for correctness.
+- **Evaluation.** An evaluation suite covers reasoning quality, format compliance and task performance.
+- **Data.** 8,974 LLM-assisted synthetic training examples.
 
 [Code on GitHub](https://github.com/chaitanyaafle/tunix-hackathon){.btn .btn-outline-secondary .btn-sm}

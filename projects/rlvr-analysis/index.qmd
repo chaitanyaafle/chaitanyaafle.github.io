@@ -1,0 +1,14 @@
+---
+title: "Mechanistic Analysis of RLVR"
+description: "What RL with verifiable rewards does to small reasoning models: cross-task transfer, the role of learning rate vs. scale, and weight-space structure that enables lossless model merging."
+order: 1
+categories: [llm, reinforcement-learning, interpretability]
+---
+
+An independent study (January 2026 to present) of GRPO-style reinforcement learning with verifiable rewards (RLVR) on small reasoning language models: Qwen2.5 and Qwen3, from 3B to 8B parameters. It covers 10 verifiable-reward tasks and about 600 GPU-hours, using PyTorch and TransformerLens.
+
+- **Transfer across tasks and scales.** A 400-cell cross-scale transfer matrix shows that RLVR on one task *degrades* performance on 36% of task pairs. Learning rate, not model scale, dominates the outcome.
+- **Weight-space structure.** An SVD-based analysis of GRPO task vectors shows that the updates preserve the weight spectrum and are localized to specific layer types.
+- **Model merging.** Those findings turn into a merging recipe that was lossless on 40 of 48 cells across a 19-pair study.
+
+<!-- TODO(content): link a write-up, paper or code here when public. -->

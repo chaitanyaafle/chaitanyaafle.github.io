@@ -1,0 +1,111 @@
+% Web version of the CV served at /cv/cv.pdf.
+% Content: resume_ChaitanyaAfle.pdf (Oct 2026), same layout as chaitanyaafle/resume resume.tex,
+% without the phone number. Rebuild: cd cv && latexmk -pdf cv.tex && latexmk -c cv.tex
+\documentclass[11pt,letter]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage[colorlinks = true,
+            linkcolor = blue,
+            urlcolor  = blue,
+            citecolor = blue,
+            anchorcolor = blue]{hyperref}
+\hypersetup{pdftitle={Chaitanya Afle - CV}, pdfauthor={Chaitanya Afle}}
+\pagenumbering{gobble}
+\usepackage{array}
+\usepackage[margin=0.65cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*,topsep=1pt,itemsep=0pt,partopsep=0pt,parsep=0pt}
+\usepackage{times}
+\usepackage{tabularx}
+\renewcommand{\hline}{}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\Large\bfseries}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{3pt}{3pt}
+\begin{document}
+
+\begin{center}
+{\LARGE \textbf{CHAITANYA AFLE, PhD}}\\
+\vspace{2pt}
+AI Scientist | LLM Post-Training, Reinforcement Learning \& Evaluation\\
+\vspace{2pt}
+\href{mailto:aflechaitanya@gmail.com}{aflechaitanya@gmail.com} | \href{https://chaitanyaafle.github.io/}{chaitanyaafle.github.io} | \href{https://www.linkedin.com/in/chaitanyaafle/}{LinkedIn: chaitanyaafle} | \href{https://github.com/chaitanyaafle}{GitHub: chaitanyaafle} | \href{https://scholar.google.com/citations?user=svQEVSEAAAAJ&hl=en}{Google Scholar}
+\end{center}
+
+\hline
+AI scientist with a physics PhD who trains, evaluates, and ships language models. Hands-on with LLM post-training (LoRA/SFT/GRPO), RL with verifiable rewards, large-scale benchmark design, and mechanistic analysis of training dynamics. Replaced a production API model with a self-hosted fine-tuned model at 10\% of the cost. 6 peer-reviewed journal articles, 1,000+ citations.
+
+\section*{\normalsize{EXPERIENCE}}
+\begin{tabularx}{\textwidth}{X r}
+\textbf{SENIOR AI SCIENTIST} & \textit{JUNE 2026 -- PRESENT}\\
+\textbf{Cranium AI, Inc., Remote} &
+\end{tabularx}
+\begin{itemize}
+\item Post-trained LoRA adapters on open-weight LLMs to replace the production API-based AI asset detector: +4 F1 over the production system at $\sim$10\% of API inference cost, enabling fully self-hosted, vendor-independent deployment.
+\item Rebuilt the detection evaluation framework, scaling the benchmark 50$\times$ (to $\sim$50K samples) beyond its original Python-only scope, with a language- and asset-agnostic design that extends to new programming languages and AI asset types without re-architecture.
+\item Defined the company's AI asset taxonomy for enterprise codebases (models, agents, prompts, tools, datasets), now the reference schema guiding the design of the next generation of products.
+\item Prototyped a deterministic, GPU-free Code Property Graph detector as a fully in-house alternative to model-based detection; high-precision signals designed to complement the self-hosted LLM's recall in a hybrid pipeline.
+\end{itemize}
+
+\begin{tabularx}{\textwidth}{X r}
+\textbf{VICE PRESIDENT, FULL STACK DEVELOPER} & \textit{JULY 2023 -- MAY 2026}\\
+\textbf{The Bank of New York Mellon, Orlando, FL} &
+\end{tabularx}
+\begin{itemize}
+\item Applied deep RL with Graph Neural Networks (GNNs) to steer Mixed Integer Programming (MIP) presolving; 25\% speedup on optimization benchmarks.
+\item Built LLM agents (GPT-4, o1) for JIRA workflow tracking and SharePoint retrieval/QA over internal knowledge bases; 100+ requests daily.
+\item Built anomaly detection pipeline over 100k+ daily time-series signals, saving 16+ hours of manual review and surfacing \$50M+ in previously undetected risk exposure.
+\item Trained LSTM/GRU networks for multi-horizon Treasury yield forecasting (1-day to 3-month), deployed in production for client repo-tenor decisions.
+\item Built a Treasury market stress indicator tracking correlation shifts in repo positions with factor attribution and daily LLM-summarized reports for senior leadership.
+\item Led model governance for 5 AI systems: evaluation and accuracy-testing protocols, methodology reviews, and presentations to internal governance boards.
+\end{itemize}
+
+\begin{tabularx}{\textwidth}{X r}
+\textbf{GRADUATE RESEARCH ASSISTANT} & \textit{AUGUST 2017 -- JUNE 2023}\\
+\textbf{Syracuse University, Syracuse, NY} &
+\end{tabularx}
+\begin{itemize}
+\item \href{https://scholar.google.com/citations?user=svQEVSEAAAAJ&hl=en}{\textbf{6 peer-reviewed journal articles}} (4 first-authored) in Physical Review D, Classical and Quantum Gravity, and IEEE Computing in Science \& Engineering, plus 2 white papers and 2 first-authored conference abstracts (\textbf{1,000+ citations, h-index: 8}). Focus: Bayesian inference, deep learning, and signal processing.
+\item Developed CNN-based signal detection for noisy time-series within a Bayesian inference framework, using nested sampling and PCA to extract physical parameters.
+\item Built and optimized distributed data generation and training pipelines with Docker and OpenMPI across 500+ compute nodes; 200$\times$ speedup in workflows.
+\item Developed a novel spectrogram method for extracting power from stochastic signals in noise via optimized windowing and experimental design. Published in Physical Review D.
+\item Led a collaboration of 10+ scientists to validate Bayesian analysis on NASA's NICER mission X-ray time-series.
+\end{itemize}
+
+\section*{\normalsize{INDEPENDENT RESEARCH}}
+\begin{tabularx}{\textwidth}{X r}
+\textbf{Mechanistic Analysis and Curriculum Design for RLVR} & \textit{JANUARY 2026 -- PRESENT}\\
+\textit{PyTorch, TransformerLens, Python} &
+\end{tabularx}
+\begin{itemize}
+\item Characterized GRPO/RLVR training dynamics in small reasoning LMs (Qwen2.5/Qwen3, 3B--8B; 10 verifiable-reward tasks, $\sim$600 GPU-hours) via a 400-cell cross-scale transfer matrix, showing RLVR degrades 36\% of task pairs and that learning rate, not model scale, dominates outcomes.
+\item Led SVD-based weight-space analysis of GRPO task vectors, showing updates preserve the weight spectrum and localize to specific layer types; turned this into a model-merging recipe that was lossless on 40/48 cells across a 19-pair study.
+\end{itemize}
+
+\begin{tabularx}{\textwidth}{X r}
+\textbf{Structured Reasoning via Reinforcement Learning} & \\
+\textit{JAX, Tunix, TPU, Python} & \href{https://github.com/chaitanyaafle/tunix-hackathon}{github.com/chaitanyaafle/tunix-hackathon}\\
+\end{tabularx}
+\begin{itemize}
+\item Built an SFT + GRPO pipeline that trains Gemma to follow structured output formats with 100\% compliance on a held-out test set.
+\item Designed reward functions with automated verifiers for math and coding correctness, and an evaluation suite spanning reasoning quality, format compliance, and task performance. Trained on 8,974 LLM-assisted synthetic examples.
+\end{itemize}
+
+\begin{tabularx}{\textwidth}{X r}
+\textbf{Hedgehog: Uncertainty-Aware LLM Safety Monitor} & \\
+\textit{PyTorch, TransformerLens} & \href{https://github.com/chaitanyaafle/hedgehog}{github.com/chaitanyaafle/hedgehog}\\
+\end{tabularx}
+\begin{itemize}
+\item Combining conformal prediction with activation-based anomaly detection to give calibrated, coverage-guaranteed uncertainty estimates for LLM outputs; evaluated on SafetyBench (11K samples, 7 safety domains) with Gemma-2-9b-it.
+\end{itemize}
+
+\section*{\normalsize{EDUCATION \& TECHNICAL SKILLS}}
+\textbf{PhD in Physics:} Syracuse University \hfill \textit{JUNE 2023}\\
+\textbf{MS-BS Dual Degree in Physics:} IISER Pune, India \hfill \textit{MAY 2016}\\
+\textbf{Methods:} LLM Post-Training (LoRA, SFT, GRPO/RLVR), Reward Design \& Verifiers, Reinforcement Learning, Benchmark \& Evaluation Design, Synthetic Data Generation, Model Merging, Mechanistic Interpretability, Uncertainty Quantification, Conformal Prediction, Bayesian Inference\\
+\textbf{ML/DL:} PyTorch, JAX, Hugging Face, TensorFlow, scikit-learn, TransformerLens \textbf{| Languages:} Python, C++, SQL\\
+\textbf{Systems:} Distributed Training \& HPC (500+ nodes, OpenMPI, Docker), TPU Training, Code Property Graphs\\
+\textbf{Peer Review:} Journal of Open Source Software (3 reviews completed)
+
+\end{document}
