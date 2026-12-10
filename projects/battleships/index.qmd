@@ -13,4 +13,10 @@ A Python implementation of Battleship built for AI agent training and comparison
 
 A CNN agent trained in this environment learned both "hunt" (parity search) and "target" (follow up on hits) behaviour from hit/miss rewards alone. The write-up has interactive visualizations of what it learned.
 
+The project also compares LLM agents with RL agents:
+
+- Prompt-engineering a small language model (Qwen2-1.5B) for spatial reasoning closed 43% of the gap between random and expert play, with no fine-tuning.
+- LLM agents were benchmarked against CNN-RL baselines (MaskablePPO) on sample efficiency, compute cost and the strategies that emerge.
+- Both approaches reach near-expert play: 17–18 moves to win, against 16.9 for the expert strategy.
+
 [Read the write-up](../../blog/posts/battleship-rl/index.qmd){.btn .btn-primary .btn-sm} [Code on GitHub](https://github.com/chaitanyaafle/battleships){.btn .btn-outline-secondary .btn-sm}

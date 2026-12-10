@@ -27,8 +27,14 @@ include-in-header:
         "sameAs": [
           "https://github.com/chaitanyaafle",
           "https://x.com/ChaitanyaAfle",
-          "https://www.linkedin.com/in/chaitanyaafle/"
-        ]
+          "https://www.linkedin.com/in/chaitanyaafle/",
+          "https://scholar.google.com/citations?user=svQEVSEAAAAJ"
+        ],
+        "alumniOf": [
+          {"@type": "CollegeOrUniversity", "name": "Syracuse University"},
+          {"@type": "CollegeOrUniversity", "name": "Indian Institute of Science Education and Research, Pune"}
+        ],
+        "knowsAbout": ["Machine learning", "Reinforcement learning", "Large language models", "Bayesian inference"]
       }
       </script>
 ---
@@ -36,8 +42,7 @@ include-in-header:
 ::: {.home-hero}
 # Chaitanya Afle
 
-<!-- TODO(content): one or two lines on who you are and what you work on now (role, affiliation). -->
-I write about machine learning, reinforcement learning, and the occasional deep dive into interesting problems.
+I'm a machine learning researcher with a physics PhD. I build production ML systems in finance and work on LLM post-training, deep reinforcement learning, and LLM safety and uncertainty. Here I write about what I learn, with interactive explanations where they help.
 
 [About me](about/index.qmd){.btn .btn-outline-primary .btn-sm} [CV](cv/index.qmd){.btn .btn-outline-secondary .btn-sm} [Research](research/index.qmd){.btn .btn-outline-secondary .btn-sm}
 :::

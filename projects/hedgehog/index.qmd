@@ -1,14 +1,12 @@
 ---
 title: "Hedgehog"
-description: "Defensive AI safety with uncertainty awareness."
+description: "An uncertainty-aware LLM safety monitor: conformal prediction plus activation-based anomaly detection, for calibrated uncertainty on LLM outputs."
 order: 2
-categories: [ai-safety, uncertainty]
+categories: [ai-safety, uncertainty, llm]
 ---
 
-<!-- TODO(content): what Hedgehog does, its status, and any results or demo. The repo README only has the one-line description above. -->
+Hedgehog is a safety monitor for LLM outputs that knows when it doesn't know. It combines **conformal prediction** with **activation-based anomaly detection** (built with PyTorch and TransformerLens) to give calibrated uncertainty estimates, so a deployment can act on prediction sets that come with coverage guarantees instead of a single unqualified label.
 
-::: {.callout-note .todo}
-**To fill in:** a short description of Hedgehog, its status and any results or demo.
-:::
+**Status:** in progress. The baseline is 43% accuracy on SafetyBench (11K samples across 7 safety domains) with Gemma-2-9b-it. Next up are coverage-guaranteed prediction sets for deployment.
 
 [Code on GitHub](https://github.com/chaitanyaafle/hedgehog){.btn .btn-outline-secondary .btn-sm}

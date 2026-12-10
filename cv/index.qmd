@@ -1,18 +1,84 @@
 ---
 title: "CV"
-description: "Curriculum vitae of Chaitanya Afle."
+description: "CV of Chaitanya Afle: ML researcher with a physics PhD, working on LLM post-training, deep RL, and LLM safety."
 ---
 
-<!-- TODO(content): add cv/cv.pdf (it is published as-is) and fill in the sections below. -->
+<!-- Source: chaitanyaafle/resume resume.tex (Jan 2026). cv.pdf is built from it with the phone number removed. -->
 
-::: {.callout-note .todo}
-**To fill in:** your CV as a PDF (`cv/cv.pdf`) and the content for the sections below.
-:::
+[Download PDF](cv.pdf){.btn .btn-primary .btn-sm} [Google Scholar](https://scholar.google.com/citations?user=svQEVSEAAAAJ&hl=en){.btn .btn-outline-secondary .btn-sm} [LinkedIn](https://www.linkedin.com/in/chaitanyaafle/){.btn .btn-outline-secondary .btn-sm}
 
-[Download PDF](cv.pdf){.btn .btn-primary .btn-sm}
+ML researcher with a physics PhD, building production ML systems in finance. Hands-on experience with LLM post-training (SFT/GRPO), deep RL, and time-series forecasting at scale. Now focused on LLM safety and uncertainty quantification.
 
 ## Experience
 
+::: {.cv-entry}
+[Machine Learning Researcher]{.cv-role} [Jul 2023 – present]{.cv-date}
+
+[The Bank of New York Mellon, Orlando, FL]{.cv-org}
+
+- Built a Treasury market stress indicator that tracks correlation shifts in repo positions and attributes stress to specific market factors, with daily LLM-summarized reports for senior leadership.
+- Applied deep RL with graph neural networks to steer Mixed Integer Programming (MIP) presolving, for a 25% speedup on optimization benchmarks.
+- Built an anomaly detection pipeline over 100k+ daily time-series signals, saving 16+ hours of manual review and surfacing $50M+ in previously undetected risk exposure.
+- Trained LSTM/GRU networks for multi-horizon Treasury yield forecasting (1 day to 3 months). In production: clients use the predictions to choose between overnight and longer-term repos.
+- Led model governance for 5 AI systems: documentation, architecture diagrams, accuracy testing protocols and methodology reviews, presented to internal governance boards.
+- Built LLM agents (GPT-4, o1): a JIRA agent that tracks ticket status and completion rates, and a SharePoint RAG agent for document retrieval, serving 100+ requests a day.
+:::
+
+::: {.cv-entry}
+[Graduate Research Assistant]{.cv-role} [Aug 2017 – Jun 2023]{.cv-date}
+
+[Syracuse University, Syracuse, NY]{.cv-org}
+
+- [7 peer-reviewed publications](../research/index.qmd) in Physical Review journals (500+ citations, h-index 8), on Bayesian parameter estimation, deep learning and signal processing of astrophysical signals.
+- Developed a spectrogram method for extracting power from stochastic signals in noise, using optimized windowing and experimental design to measure signal power along specific tracks. Published in Physical Review D.
+- Developed CNN-based signal detection for noisy time series within a Bayesian inference framework, using nested sampling and principal component analysis to extract physical parameters.
+- Built scalable data-generation and training pipelines with Docker and OpenMPI across 500+ compute nodes, for a 200× speedup in workflows.
+- Led a collaboration of 10+ scientists validating Bayesian analysis of X-ray time series from NASA's NICER mission.
+:::
+
+## Research projects
+
+::: {.cv-entry}
+[Structured reasoning via reinforcement learning]{.cv-role} [JAX · Tunix · TPU]{.cv-date}
+
+- SFT + GRPO pipeline that trains Gemma to follow structured output formats, with 100% compliance on a held-out test set.
+- Reward functions with automated verifiers for math and coding correctness, balanced against format and reasoning quality for open-ended tasks; 8,974 training examples from procedural generation and LLM-assisted curation.
+- [Project page](../projects/structured-reasoning/index.qmd) · [Code](https://github.com/chaitanyaafle/tunix-hackathon)
+:::
+
+::: {.cv-entry}
+[Hedgehog: uncertainty-aware LLM safety monitor]{.cv-role} [PyTorch · TransformerLens]{.cv-date}
+
+- Safety monitor combining conformal prediction with activation-based anomaly detection to give calibrated uncertainty estimates for LLM outputs.
+- 43% baseline accuracy on SafetyBench (11K samples, 7 safety domains) with Gemma-2-9b-it; implementing coverage-guaranteed prediction sets for deployment.
+- [Project page](../projects/hedgehog/index.qmd) · [Code](https://github.com/chaitanyaafle/hedgehog)
+:::
+
+::: {.cv-entry}
+[Battleship AI agent]{.cv-role} [Python · Stable-Baselines3 · PyTorch]{.cv-date}
+
+- Prompt-engineered small language models (Qwen2-1.5B) for spatial reasoning, closing 43% of the gap between random and expert baselines zero-shot.
+- Benchmarked LLM agents against CNN-RL baselines (MaskablePPO) on sample efficiency, compute cost and emergent strategy; both reached near-expert play (17–18 moves vs. 16.9 for the expert).
+- [Project page](../projects/battleships/index.qmd) · [Write-up](../blog/posts/battleship-rl/index.qmd) · [Code](https://github.com/chaitanyaafle/battleships)
+:::
+
 ## Education
 
+::: {.cv-entry}
+[PhD in Physics]{.cv-role} [Jun 2023]{.cv-date}
+
+[Syracuse University]{.cv-org}
+:::
+
+::: {.cv-entry}
+[MS-BS Dual Degree in Physics]{.cv-role} [May 2016]{.cv-date}
+
+[IISER Pune, India]{.cv-org}
+:::
+
 ## Skills
+
+- **Languages:** Python, C++, SQL
+- **ML/DL:** PyTorch, JAX, Hugging Face, TensorFlow, scikit-learn
+- **Methods:** LLM training (SFT/GRPO), reinforcement learning, Bayesian inference, prompt engineering
+- **Systems:** distributed training (500+ nodes), model evaluation and benchmarking, ML governance

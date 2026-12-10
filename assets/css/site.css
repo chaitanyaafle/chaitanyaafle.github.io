@@ -124,3 +124,30 @@ pre:not(.sourceCode) code {
   color: inherit;
   background: transparent;
 }
+
+/* CV entries */
+.cv-entry {
+  margin: 1.1rem 0 1.4rem;
+}
+.cv-entry > p:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-bottom: 0;
+}
+.cv-role {
+  font-weight: 650;
+}
+.cv-date {
+  color: var(--site-muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.cv-org {
+  color: var(--site-muted);
+}
+.cv-entry ul {
+  margin-top: 0.4rem;
+}

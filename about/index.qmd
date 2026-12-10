@@ -1,23 +1,24 @@
 ---
 title: "About"
-description: "About Chaitanya Afle, and how to get in touch."
+description: "About Chaitanya Afle, an ML researcher with a physics PhD working on LLM post-training, deep RL and LLM safety."
 aliases:
   - ../blog/about.html
 ---
 
-<!-- TODO(content): a short bio: who you are, current role/affiliation, background, what you're interested in. -->
+I'm a machine learning researcher with a PhD in physics. At The Bank of New York Mellon I build production ML systems: time-series forecasting, anomaly detection, deep RL for optimization, and LLM agents.
 
-::: {.callout-note .todo}
-**To fill in:** a short bio (current role, background, interests). Optionally a photo at `about/photo.jpg`.
-:::
+My PhD at Syracuse University was in astrophysics data analysis. I worked on Bayesian parameter estimation, deep learning and signal processing for astrophysical signals, which led to 7 papers in Physical Review journals (see [Research](../research/index.qmd)). Before that, I did an MS-BS dual degree in physics at IISER Pune.
+
+These days I'm most interested in LLM post-training (SFT and GRPO), reinforcement learning, and LLM safety and uncertainty quantification. My side projects include an [uncertainty-aware safety monitor](../projects/hedgehog/index.qmd) and RL agents that [learn Battleship strategy on their own](../blog/posts/battleship-rl/index.qmd).
 
 ## This site
 
-I write about machine learning, reinforcement learning, and interesting technical problems, and I try to make complex ideas tangible through interactive visualizations and clear explanations. Start with [how a neural network learned Battleship strategy](../blog/posts/battleship-rl/index.qmd).
+I write about machine learning, reinforcement learning and interesting technical problems. I try to make complex ideas tangible through interactive visualizations and clear explanations. My full background is on the [CV](../cv/index.qmd) page.
 
 ## Contact
 
 - Email: [aflechaitanya@gmail.com](mailto:aflechaitanya@gmail.com)
 - GitHub: [chaitanyaafle](https://github.com/chaitanyaafle)
+- Google Scholar: [Chaitanya Afle](https://scholar.google.com/citations?user=svQEVSEAAAAJ&hl=en)
 - X: [@ChaitanyaAfle](https://x.com/ChaitanyaAfle)
 - LinkedIn: [chaitanyaafle](https://www.linkedin.com/in/chaitanyaafle/)

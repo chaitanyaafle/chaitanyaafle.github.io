@@ -1,23 +1,37 @@
 ---
 title: "Research"
-description: "Publications and research by Chaitanya Afle."
+description: "Research and publications of Chaitanya Afle: Bayesian inference, deep learning and signal processing for astrophysics; now LLM post-training, RL and LLM safety."
 ---
 
 <!--
-TODO(content):
-1. Replace the Scholar link below with your profile URL.
-2. Export your papers as BibTeX to research/publications.bib, then uncomment the
-   `bibliography`/`nocite` lines in the front matter and the {#refs} block below.
-   Quarto will render the full list, newest first if the .bib is ordered that way.
+TODO(content): export your papers as BibTeX to research/publications.bib, then add to the front matter:
+  bibliography: publications.bib
+  nocite: |
+    @*
+and replace the callout below with:
+  ::: {#refs}
+  :::
 -->
 
-::: {.callout-note .todo}
-**To fill in:** your Google Scholar URL, a line on your research interests, and a BibTeX export of your publications (`research/publications.bib`).
-:::
+[Google Scholar](https://scholar.google.com/citations?user=svQEVSEAAAAJ&hl=en){.btn .btn-primary .btn-sm} [GitHub](https://github.com/chaitanyaafle){.btn .btn-outline-secondary .btn-sm}
 
-[Google Scholar](#){.btn .btn-outline-secondary .btn-sm} [GitHub](https://github.com/chaitanyaafle){.btn .btn-outline-secondary .btn-sm}
+## Current interests
+
+LLM post-training (SFT and GRPO), deep reinforcement learning, and LLM safety, in particular calibrated uncertainty for model outputs. Related projects: [Hedgehog](../projects/hedgehog/index.qmd), [structured reasoning via RL](../projects/structured-reasoning/index.qmd), and [Battleship agents](../projects/battleships/index.qmd).
+
+## PhD research
+
+My PhD in physics at Syracuse University (2017–2023) covered Bayesian parameter estimation, deep learning and signal processing for astrophysical signals. Highlights:
+
+- A spectrogram method for extracting power from stochastic signals buried in noise (Physical Review D).
+- CNN-based signal detection for noisy time series, inside a Bayesian inference framework that uses nested sampling and principal component analysis to recover physical parameters.
+- Scalable data-generation and training pipelines on 500+ compute nodes with Docker and OpenMPI.
+- Validation of Bayesian analysis for X-ray time series from NASA's NICER mission, with a collaboration of 10+ scientists.
 
 ## Publications
 
-<!-- ::: {#refs} -->
-<!-- ::: -->
+7 peer-reviewed papers in Physical Review journals, with 500+ citations (h-index 8). The full list is on [Google Scholar](https://scholar.google.com/citations?user=svQEVSEAAAAJ&hl=en).
+
+::: {.callout-note .todo}
+**To fill in:** a BibTeX export of your publications (`research/publications.bib`) so the full list renders here.
+:::
