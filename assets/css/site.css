@@ -151,3 +151,24 @@ pre:not(.sourceCode) code {
 .cv-entry ul {
   margin-top: 0.4rem;
 }
+
+/* Publication list (research/index.qmd) */
+.pub-heading {
+  margin-top: 1.8rem;
+  font-size: 1.15rem;
+}
+.pub-list ol {
+  padding-left: 1.4rem;
+}
+.pub-list li {
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+.pub-list li p {
+  margin: 0;
+}
+.pub-title {
+  display: block;
+  font-weight: 600;
+  margin: 0.1rem 0;
+}

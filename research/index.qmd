@@ -3,16 +3,6 @@ title: "Research"
 description: "Research and publications of Chaitanya Afle: RL with verifiable rewards, LLM post-training and evaluation; previously Bayesian inference and deep learning for astrophysics."
 ---
 
-<!--
-TODO(content): export your papers as BibTeX to research/publications.bib, then add to the front matter:
-  bibliography: publications.bib
-  nocite: |
-    @*
-and replace the callout below with:
-  ::: {#refs}
-  :::
--->
-
 [Google Scholar](https://scholar.google.com/citations?user=svQEVSEAAAAJ&hl=en){.btn .btn-primary .btn-sm} [GitHub](https://github.com/chaitanyaafle){.btn .btn-outline-secondary .btn-sm}
 
 ## Current interests
@@ -35,10 +25,61 @@ My PhD in physics at Syracuse University (2017–2023) covered Bayesian paramete
 
 ## Publications
 
-6 peer-reviewed journal articles (4 first-authored) in Physical Review D, Classical and Quantum Gravity, and IEEE Computing in Science & Engineering, plus 2 white papers and 2 first-authored conference abstracts. 1,000+ citations, h-index 8. The full list is on [Google Scholar](https://scholar.google.com/citations?user=svQEVSEAAAAJ&hl=en).
+6 peer-reviewed journal articles (4 first-authored), 2 white papers and a PhD thesis. 1,000+ citations, h-index 8. Citation counts are on [Google Scholar](https://scholar.google.com/citations?user=svQEVSEAAAAJ&hl=en). I also review for the Journal of Open Source Software.
 
-I also review for the Journal of Open Source Software.
+<!-- List compiled from INSPIRE-HEP (Dec 2026), plus Crossref for the CiSE article. Newest first. -->
 
-::: {.callout-note .todo}
-**To fill in:** a BibTeX export of your publications (`research/publications.bib`) so the full list renders here.
+### Journal articles {.pub-heading}
+
+::: {.pub-list}
+1. I. Gupta, **C. Afle**, K. G. Arun, et al. (47 authors).
+   [Characterizing gravitational wave detector networks: from A♯ to Cosmic Explorer.]{.pub-title}
+   *Classical and Quantum Gravity* 41, 245001 (2024).
+   [DOI](https://doi.org/10.1088/1361-6382/ad7b99) · [arXiv:2307.10421](https://arxiv.org/abs/2307.10421)
+
+2. **C. Afle**, P. R. Miles, S. Caino-Lores, C. D. Capano, I. Tews, K. Vahi, E. Deelman, M. Taufer, D. A. Brown.
+   [Reproducing the results for NICER observation of PSR J0030+0451.]{.pub-title}
+   *Computing in Science & Engineering* 25(6), 16–26 (2023).
+   [DOI](https://doi.org/10.1109/MCSE.2024.3381080) · [arXiv:2304.01035](https://arxiv.org/abs/2304.01035)
+
+3. **C. Afle**, S. K. Kundu, J. Cammerino, E. R. Coughlin, D. A. Brown, D. Vartanyan, A. Burrows.
+   [Measuring the properties of f-mode oscillations of a protoneutron star by third-generation gravitational-wave detectors.]{.pub-title}
+   *Physical Review D* 107, 123005 (2023).
+   [DOI](https://doi.org/10.1103/PhysRevD.107.123005) · [arXiv:2304.04283](https://arxiv.org/abs/2304.04283)
+
+4. **C. Afle**, D. A. Brown.
+   [Inferring physical properties of stellar collapse by third-generation gravitational-wave detectors.]{.pub-title}
+   *Physical Review D* 103, 023005 (2021).
+   [DOI](https://doi.org/10.1103/PhysRevD.103.023005) · [arXiv:2010.00719](https://arxiv.org/abs/2010.00719)
+
+5. V. Srivastava, S. Ballmer, D. A. Brown, **C. Afle**, A. Burrows, D. Radice, D. Vartanyan.
+   [Detection prospects of core-collapse supernovae with supernova-optimized third-generation gravitational-wave detectors.]{.pub-title}
+   *Physical Review D* 100, 043026 (2019).
+   [DOI](https://doi.org/10.1103/PhysRevD.100.043026) · [arXiv:1906.00084](https://arxiv.org/abs/1906.00084)
+
+6. **C. Afle**, A. Gupta, B. Gadre, P. Kumar, N. Demos, G. Lovelace, et al. (15 authors).
+   [Detection and characterization of spin-orbit resonances in the advanced gravitational wave detectors era.]{.pub-title}
+   *Physical Review D* 98, 083014 (2018).
+   [DOI](https://doi.org/10.1103/PhysRevD.98.083014) · [arXiv:1803.07695](https://arxiv.org/abs/1803.07695)
+:::
+
+### White papers {.pub-heading}
+
+::: {.pub-list}
+1. M. Evans, A. Corsi, **C. Afle**, et al. (76 authors).
+   [Cosmic Explorer: a submission to the NSF MPSAC ngGW Subcommittee.]{.pub-title}
+   (2023). [arXiv:2306.13745](https://arxiv.org/abs/2306.13745)
+
+2. M. Evans, R. X. Adhikari, **C. Afle**, et al. (32 authors).
+   [A Horizon Study for Cosmic Explorer: science, observatories, and community.]{.pub-title}
+   (2021). [arXiv:2109.09882](https://arxiv.org/abs/2109.09882)
+:::
+
+### Thesis {.pub-heading}
+
+::: {.pub-list}
+1. **C. Afle**.
+   [Neutron star interiors: from proto-neutron stars to galactic pulsars.]{.pub-title}
+   PhD thesis, Syracuse University (2023).
+   [Full text](https://surface.syr.edu/etd/1752)
 :::
