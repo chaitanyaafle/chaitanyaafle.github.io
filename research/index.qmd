@@ -1,0 +1,23 @@
+---
+title: "Research"
+description: "Publications and research by Chaitanya Afle."
+---
+
+<!--
+TODO(content):
+1. Replace the Scholar link below with your profile URL.
+2. Export your papers as BibTeX to research/publications.bib, then uncomment the
+   `bibliography`/`nocite` lines in the front matter and the {#refs} block below.
+   Quarto will render the full list, newest first if the .bib is ordered that way.
+-->
+
+::: {.callout-note .todo}
+**To fill in:** your Google Scholar URL, a line on your research interests, and a BibTeX export of your publications (`research/publications.bib`).
+:::
+
+[Google Scholar](#){.btn .btn-outline-secondary .btn-sm} [GitHub](https://github.com/chaitanyaafle){.btn .btn-outline-secondary .btn-sm}
+
+## Publications
+
+<!-- ::: {#refs} -->
+<!-- ::: -->

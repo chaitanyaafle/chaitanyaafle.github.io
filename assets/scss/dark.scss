@@ -1,0 +1,40 @@
+/*-- scss:defaults --*/
+$web-font-path: false; // cosmo imports a Google font we don't use
+// Dark counterpart of light.scss. Built on cosmo with Bootstrap variables
+// rather than !important overrides, so Quarto components pick it up.
+$font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$font-size-root: 17px;
+$line-height-base: 1.65;
+
+$body-bg: #14161a;
+$body-color: #e3e6ea;
+$primary: #7aa7ff;
+$secondary: #9aa3ad;
+$link-color: $primary;
+$border-color: #2b2f36;
+$headings-color: #f2f4f6;
+
+$navbar-bg: $body-bg;
+$navbar-fg: #e3e6ea;
+$navbar-hl: $primary;
+$footer-bg: $body-bg;
+$footer-fg: #9aa3ad;
+
+$headings-font-weight: 650;
+$code-color: #f4a3c4;
+$code-bg: #1f2329;
+$code-block-bg: #1b1e23;
+
+$input-bg: #1f2329;
+$input-color: $body-color;
+$table-color: $body-color;
+$text-muted: #9aa3ad;
+
+/*-- scss:rules --*/
+:root {
+  --site-muted: #9aa3ad;
+  --site-card-bg: #1b1e23;
+  --site-border: #2b2f36;
+  --site-accent: #7aa7ff;
+}

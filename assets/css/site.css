@@ -1,0 +1,126 @@
+/* Site-wide layout touches. Colors come from CSS variables set in assets/scss/{light,dark}.scss. */
+
+.navbar {
+  border-bottom: 1px solid var(--site-border);
+}
+.navbar-brand .navbar-title {
+  font-weight: 650;
+}
+
+/* Home */
+.home-hero {
+  margin: 1.5rem 0 2.5rem;
+}
+.home-hero h1 {
+  font-size: 2.4rem;
+  margin-bottom: 0.75rem;
+  border: 0;
+}
+.home-hero p {
+  font-size: 1.15rem;
+  color: var(--site-muted);
+  max-width: 40em;
+}
+.home-hero .btn {
+  margin: 0.25rem 0.35rem 0.25rem 0;
+}
+
+.section-heading {
+  margin-top: 2.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--site-border);
+}
+.more-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* Listings: compact, no thumbnails required */
+.quarto-listing-default .quarto-post {
+  border-bottom: 1px solid var(--site-border);
+  padding: 1rem 0;
+}
+.quarto-post .thumbnail:empty,
+.quarto-post .thumbnail .listing-item-img-placeholder {
+  display: none;
+}
+.quarto-grid-item.card {
+  background: var(--site-card-bg);
+  border: 1px solid var(--site-border);
+  border-radius: 10px;
+}
+.quarto-grid-item .card-img-top:empty,
+.quarto-grid-item .listing-item-img-placeholder {
+  display: none;
+}
+
+/* Visible placeholders for content still to write */
+.callout.todo {
+  border-left-color: #d97706 !important;
+}
+
+.btn-sm {
+  margin: 0.2rem 0.3rem 0.2rem 0;
+}
+
+/* Footer */
+.nav-footer {
+  border-top: 1px solid var(--site-border);
+  color: var(--site-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 576px) {
+  .home-hero h1 { font-size: 2rem; }
+  .home-hero p { font-size: 1.05rem; }
+}
+
+/* Custom post list (assets/templates/post-list.ejs) */
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+.post-list li {
+  display: flex;
+  gap: 1.25rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--site-border);
+}
+.post-list li:last-child { border-bottom: 0; }
+.post-date {
+  flex: 0 0 6.5rem;
+  color: var(--site-muted);
+  font-size: 0.9rem;
+  padding-top: 0.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.post-title {
+  font-weight: 600;
+  font-size: 1.08rem;
+  text-decoration: none;
+}
+.post-title:hover { text-decoration: underline; }
+.post-desc {
+  margin: 0.2rem 0 0;
+  color: var(--site-muted);
+  font-size: 0.95rem;
+}
+@media (max-width: 576px) {
+  .post-list li { flex-direction: column; gap: 0.15rem; }
+  .post-date { flex-basis: auto; }
+}
+
+/* Plain code blocks (no language) follow the theme in both modes */
+pre:not(.sourceCode) {
+  background: var(--site-card-bg);
+  border: 1px solid var(--site-border);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  color: inherit;
+}
+pre:not(.sourceCode) code {
+  color: inherit;
+  background: transparent;
+}

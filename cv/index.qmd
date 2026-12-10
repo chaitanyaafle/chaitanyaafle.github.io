@@ -1,0 +1,18 @@
+---
+title: "CV"
+description: "Curriculum vitae of Chaitanya Afle."
+---
+
+<!-- TODO(content): add cv/cv.pdf (it is published as-is) and fill in the sections below. -->
+
+::: {.callout-note .todo}
+**To fill in:** your CV as a PDF (`cv/cv.pdf`) and the content for the sections below.
+:::
+
+[Download PDF](cv.pdf){.btn .btn-primary .btn-sm}
+
+## Experience
+
+## Education
+
+## Skills

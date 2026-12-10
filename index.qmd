@@ -1,31 +1,57 @@
 ---
-title: "Welcome"
+pagetitle: "Chaitanya Afle"
+description: "Chaitanya Afle: machine learning and reinforcement learning research, projects, writing and CV."
+page-layout: article
+listing:
+  - id: latest-posts
+    contents: blog/posts
+    sort: "date desc"
+    template: assets/templates/post-list.ejs
+    max-items: 5
+    date-format: "MMM YYYY"
+  - id: featured-projects
+    contents: projects/*/index.qmd
+    sort: "order"
+    type: grid
+    max-items: 4
+    fields: [title, description]
+    grid-columns: 2
+include-in-header:
+  - text: |
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Chaitanya Afle",
+        "url": "https://chaitanyaafle.github.io/",
+        "sameAs": [
+          "https://github.com/chaitanyaafle",
+          "https://x.com/ChaitanyaAfle",
+          "https://www.linkedin.com/in/chaitanyaafle/"
+        ]
+      }
+      </script>
 ---
 
-# Hi, I'm Chaitanya
+::: {.home-hero}
+# Chaitanya Afle
 
+<!-- TODO(content): one or two lines on who you are and what you work on now (role, affiliation). -->
 I write about machine learning, reinforcement learning, and the occasional deep dive into interesting problems.
 
-## Latest Articles
+[About me](about/index.qmd){.btn .btn-outline-primary .btn-sm} [CV](cv/index.qmd){.btn .btn-outline-secondary .btn-sm} [Research](research/index.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+## Latest writing {.section-heading}
 
 ::: {#latest-posts}
 :::
 
-```{=html}
-<div class="featured-post">
-  <h3><a href="posts/battleship-rl/">How a Neural Network Learned Battleship Strategy</a></h3>
-  <p class="post-meta">December 2024 · Reinforcement Learning</p>
-  <p>A CNN agent discovers optimal hunt and target modes without being told the rules—through pure trial and error.</p>
-  <a href="posts/battleship-rl/" class="read-more">Read more →</a>
-</div>
-```
+[All posts →](blog/index.qmd){.more-link}
 
-## Topics I Write About
+## Projects {.section-heading}
 
-- **Reinforcement Learning** – Emergent behavior, curriculum learning, architectural inductive biases
-- **Deep Learning** – CNNs, attention mechanisms, interpretability
-- **Interactive Explanations** – Making complex ideas tangible through visualization
+::: {#featured-projects}
+:::
 
----
-
-*Want to chat? Find me on [Twitter](https://x.com/ChaitanyaAfle), [GitHub](https://github.com/chaitanyaafle), or [email me](mailto:aflechaitanya@gmail.com).*
+[All projects →](projects/index.qmd){.more-link}

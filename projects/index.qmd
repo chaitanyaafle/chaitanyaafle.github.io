@@ -1,0 +1,18 @@
+---
+title: "Projects"
+description: "Projects, environments and interactive demos by Chaitanya Afle."
+listing:
+  contents: "*/index.qmd"
+  sort: "order"
+  type: grid
+  grid-columns: 2
+  fields: [title, description, categories]
+  categories: false
+page-layout: full
+---
+
+<!--
+Adding a project: create projects/<slug>/index.qmd with title, description, order and categories.
+Small standalone HTML/JS demos go in projects/<slug>/demo/ and are copied as-is (served at /projects/<slug>/demo/).
+Larger apps can live in their own repo with GitHub Pages on: they are served at https://chaitanyaafle.github.io/<repo>/.
+-->

@@ -1,0 +1,14 @@
+---
+title: "Hedgehog"
+description: "Defensive AI safety with uncertainty awareness."
+order: 2
+categories: [ai-safety, uncertainty]
+---
+
+<!-- TODO(content): what Hedgehog does, its status, and any results or demo. The repo README only has the one-line description above. -->
+
+::: {.callout-note .todo}
+**To fill in:** a short description of Hedgehog, its status and any results or demo.
+:::
+
+[Code on GitHub](https://github.com/chaitanyaafle/hedgehog){.btn .btn-outline-secondary .btn-sm}

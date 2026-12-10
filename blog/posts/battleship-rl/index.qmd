@@ -1,10 +1,9 @@
 ---
 title: "How a Neural Network Learned Battleship Strategy"
 subtitle: "Without Being Told the Rules"
-author: "Your Name"
+description: "A CNN agent discovers optimal hunt and target modes without being told the rules, through pure trial and error."
 date: "2024-12-19"
 categories: [reinforcement-learning, deep-learning, emergent-behavior]
-image: "assets/images/hero.png"
 format:
   html:
     toc: true
@@ -89,18 +88,18 @@ format:
 .metric {
   text-align: center;
   padding: 1rem;
-  background: #f8f9fa;
+  background: var(--site-card-bg);
   border-radius: 8px;
   min-width: 120px;
 }
 .metric-value {
   font-size: 2rem;
   font-weight: bold;
-  color: #2c3e50;
+  color: inherit;
 }
 .metric-label {
   font-size: 0.9rem;
-  color: #7f8c8d;
+  color: var(--site-muted);
 }
 
 .comparison-grid {
@@ -111,7 +110,7 @@ format:
 }
 .comparison-card {
   padding: 1rem;
-  background: #f8f9fa;
+  background: var(--site-card-bg);
   border-radius: 8px;
   text-align: center;
 }
@@ -130,7 +129,7 @@ format:
   min-width: 150px;
   transition: all 0.3s;
 }
-.state-box.inactive { background: #ecf0f1; color: #95a5a6; }
+.state-box.inactive { background: var(--site-card-bg); color: var(--site-muted); }
 .state-box.active { background: #3498db; color: white; transform: scale(1.05); }
 .state-box h4 { margin: 0 0 0.5rem 0; }
 .state-box p { margin: 0; font-size: 0.9rem; }
@@ -226,7 +225,7 @@ Expert Battleship players operate in two distinct **modes**, switching between t
     <p style="font-size: 0.8rem; margin-top: 0.5rem;">Sink the ship</p>
   </div>
 </div>
-<p style="text-align: center; color: #7f8c8d; font-size: 0.9rem;">
+<p style="text-align: center; color: var(--site-muted); font-size: 0.9rem;">
   <strong>Trigger:</strong> Switch to TARGET when you score a hit. Return to HUNT when the ship sinks.
 </p>
 ```
@@ -475,7 +474,7 @@ After 2 million training steps on a 4×4 board:
       <div class="metric-label">Miss-Adjacent Rate</div>
     </div>
   </div>
-  <p style="text-align: center; color: #7f8c8d;" id="training-description">
+  <p style="text-align: center; color: var(--site-muted);" id="training-description">
     Fully trained: Both hunt mode (parity) and target mode (adjacency) learned!
   </p>
 </div>

@@ -1,0 +1,32 @@
+/*-- scss:defaults --*/
+$web-font-path: false; // cosmo imports a Google font we don't use
+// Minimal light theme on top of cosmo: system fonts (no web-font download), quiet palette.
+$font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$font-size-root: 17px;
+$line-height-base: 1.65;
+
+$body-bg: #fdfdfc;
+$body-color: #1f2328;
+$primary: #2457c5;
+$secondary: #5b6470;
+$link-color: $primary;
+$border-color: #e3e5e8;
+
+$navbar-bg: $body-bg;
+$navbar-fg: #1f2328;
+$navbar-hl: $primary;
+$footer-bg: $body-bg;
+$footer-fg: #6b7280;
+
+$headings-font-weight: 650;
+$code-color: #a3335f;
+$code-bg: #f3f4f6;
+
+/*-- scss:rules --*/
+:root {
+  --site-muted: #5b6470;
+  --site-card-bg: #ffffff;
+  --site-border: #e3e5e8;
+  --site-accent: #2457c5;
+}

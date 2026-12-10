@@ -1,41 +1,66 @@
 project:
   type: website
   output-dir: _site
+  render:
+    - "*.qmd"
+    - "!CONTINUE_IN_VSCODE.md"
+    - "!README.md"
+  resources:
+    - "projects/*/demo/**"
+    - "cv/*.pdf"
 
 website:
-  title: "Chaitanya's Blog"
-  description: "Technical explorations in ML, RL, and beyond"
-  site-url: https://chaitanyaafle.github.io/blog
+  title: "Chaitanya Afle"
+  description: "Chaitanya Afle: machine learning and reinforcement learning research, projects, writing and CV."
+  site-url: https://chaitanyaafle.github.io
+  favicon: assets/favicon.svg
   google-analytics: "G-KQRTQ2R8BH"
+  open-graph: true
+  twitter-card:
+    creator: "@ChaitanyaAfle"
+  search: false
+  page-navigation: false
+  back-to-top-navigation: false
+  bread-crumbs: false
 
   navbar:
+    title: "Chaitanya Afle"
     left:
-      - href: index.qmd
-        text: Home
-      - href: posts.qmd
-        text: Articles
-      - href: about.qmd
+      - href: blog/index.qmd
+        text: Blog
+      - href: projects/index.qmd
+        text: Projects
+      - href: research/index.qmd
+        text: Research
+      - href: cv/index.qmd
+        text: CV
+      - href: about/index.qmd
         text: About
     right:
       - icon: github
         href: https://github.com/chaitanyaafle
-      - icon: twitter
+        aria-label: GitHub
+      - icon: twitter-x
         href: https://x.com/ChaitanyaAfle
+        aria-label: X
       - icon: linkedin
         href: https://www.linkedin.com/in/chaitanyaafle/
+        aria-label: LinkedIn
 
   page-footer:
-    center: "Made with [Quarto](https://quarto.org)"
+    left: "© 2026 Chaitanya Afle"
+    right:
+      - text: "Built with Quarto"
+        href: https://quarto.org
 
 format:
   html:
     theme:
-      light: cosmo
-      dark: [slate, assets/css/dark-fix.css]
-    css: assets/css/global.css
-    toc: true
-    toc-depth: 3
-    code-fold: true
-    code-tools: true
+      light: [cosmo, assets/scss/light.scss]
+      dark: [cosmo, assets/scss/dark.scss]
+    css: assets/css/site.css
+    toc: false
     anchor-sections: true
     smooth-scroll: true
+    include-in-header:
+      - file: assets/head.html

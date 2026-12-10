@@ -1,0 +1,16 @@
+---
+title: "Blog"
+description: "Writing on machine learning and reinforcement learning by Chaitanya Afle."
+aliases:
+  - posts.html
+listing:
+  contents: posts
+  sort: "date desc"
+  template: ../assets/templates/post-list.ejs
+  categories: true
+  date-format: "MMM D, YYYY"
+  sort-ui: false
+  filter-ui: false
+  feed: true
+page-layout: full
+---

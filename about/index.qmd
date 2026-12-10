@@ -1,0 +1,23 @@
+---
+title: "About"
+description: "About Chaitanya Afle, and how to get in touch."
+aliases:
+  - ../blog/about.html
+---
+
+<!-- TODO(content): a short bio: who you are, current role/affiliation, background, what you're interested in. -->
+
+::: {.callout-note .todo}
+**To fill in:** a short bio (current role, background, interests). Optionally a photo at `about/photo.jpg`.
+:::
+
+## This site
+
+I write about machine learning, reinforcement learning, and interesting technical problems, and I try to make complex ideas tangible through interactive visualizations and clear explanations. Start with [how a neural network learned Battleship strategy](../blog/posts/battleship-rl/index.qmd).
+
+## Contact
+
+- Email: [aflechaitanya@gmail.com](mailto:aflechaitanya@gmail.com)
+- GitHub: [chaitanyaafle](https://github.com/chaitanyaafle)
+- X: [@ChaitanyaAfle](https://x.com/ChaitanyaAfle)
+- LinkedIn: [chaitanyaafle](https://www.linkedin.com/in/chaitanyaafle/)
