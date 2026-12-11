@@ -1,7 +1,7 @@
 ---
 title: "Battleships"
 description: "A Gymnasium-compatible Battleship environment for training and comparing AI agents, and the CNN agent that learned hunt-and-target strategy on its own."
-order: 2
+order: 3
 categories: [reinforcement-learning, environment]
 ---
 

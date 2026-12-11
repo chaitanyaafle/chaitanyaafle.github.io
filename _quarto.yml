@@ -11,7 +11,7 @@ project:
 
 website:
   title: "Chaitanya Afle"
-  description: "Chaitanya Afle: machine learning and reinforcement learning research, projects, writing and CV."
+  description: "Chaitanya Afle: AI scientist working on LLM post-training, reinforcement learning, evaluation, and AI safety and security. Research, projects, writing and CV."
   site-url: https://chaitanyaafle.github.io
   favicon: assets/favicon.svg
   google-analytics: "G-KQRTQ2R8BH"

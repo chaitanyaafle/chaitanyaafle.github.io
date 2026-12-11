@@ -1,6 +1,6 @@
 ---
 pagetitle: "Chaitanya Afle"
-description: "Chaitanya Afle: machine learning and reinforcement learning research, projects, writing and CV."
+description: "Chaitanya Afle: AI scientist working on LLM post-training, reinforcement learning, evaluation, and AI safety and security. Research, projects, writing and CV."
 page-layout: article
 listing:
   - id: latest-posts
@@ -36,7 +36,7 @@ include-in-header:
           {"@type": "CollegeOrUniversity", "name": "Syracuse University"},
           {"@type": "CollegeOrUniversity", "name": "Indian Institute of Science Education and Research, Pune"}
         ],
-        "knowsAbout": ["LLM post-training", "Reinforcement learning", "Model evaluation", "Mechanistic interpretability", "Bayesian inference"]
+        "knowsAbout": ["AI safety", "AI security", "LLM post-training", "Reinforcement learning", "Model evaluation", "Mechanistic interpretability", "Uncertainty quantification", "Bayesian inference"]
       }
       </script>
 ---
@@ -44,7 +44,7 @@ include-in-header:
 ::: {.home-hero}
 # Chaitanya Afle
 
-I'm an AI scientist with a physics PhD. I train, evaluate and ship language models, currently as a Senior AI Scientist at Cranium AI. I work on LLM post-training, reinforcement learning with verifiable rewards, and evaluation. Here I write about what I learn, with interactive explanations where they help.
+I'm an AI scientist with a physics PhD. I train, evaluate and ship language models, currently as a Senior AI Scientist at Cranium AI, where I build models that find AI assets (models, agents, prompts, tools) in enterprise codebases. My work spans LLM post-training, reinforcement learning with verifiable rewards and evaluation, and I'm especially drawn to **AI safety and security**: monitoring model behavior, calibrated uncertainty and interpretability. Here I write about what I learn, with interactive explanations where they help.
 
 [About me](about/index.qmd){.btn .btn-outline-primary .btn-sm} [CV](cv/index.qmd){.btn .btn-outline-secondary .btn-sm} [Research](research/index.qmd){.btn .btn-outline-secondary .btn-sm}
 :::

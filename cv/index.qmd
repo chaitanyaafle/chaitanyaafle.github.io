@@ -1,15 +1,15 @@
 ---
 title: "CV"
-description: "CV of Chaitanya Afle: AI scientist with a physics PhD working on LLM post-training, reinforcement learning and evaluation."
+description: "CV of Chaitanya Afle: AI scientist with a physics PhD working on LLM post-training, evaluation, and AI safety and security."
 ---
 
 <!-- Source: resume_ChaitanyaAfle.pdf (Oct 2026). cv.pdf is built from cv/cv.tex, the same content without the phone number. -->
 
 [Download PDF](cv.pdf){.btn .btn-primary .btn-sm} [Google Scholar](https://scholar.google.com/citations?user=svQEVSEAAAAJ&hl=en){.btn .btn-outline-secondary .btn-sm} [LinkedIn](https://www.linkedin.com/in/chaitanyaafle/){.btn .btn-outline-secondary .btn-sm}
 
-**AI Scientist · LLM post-training, reinforcement learning and evaluation**
+**AI Scientist · LLM post-training, evaluation, and AI safety & security**
 
-AI scientist with a physics PhD who trains, evaluates and ships language models. Hands-on with LLM post-training (LoRA, SFT, GRPO), RL with verifiable rewards, large-scale benchmark design, and mechanistic analysis of training dynamics. Replaced a production API model with a self-hosted fine-tuned model at 10% of the cost. 6 peer-reviewed journal articles, 1,000+ citations.
+AI scientist with a physics PhD who trains, evaluates and ships language models. Hands-on with LLM post-training (LoRA, SFT, GRPO), RL with verifiable rewards, large-scale benchmark design, and mechanistic analysis of training dynamics. Replaced a production API model with a self-hosted fine-tuned model at 10% of the cost. 6 peer-reviewed journal articles, 1,000+ citations. Focused on AI safety and security: LLM safety monitoring, uncertainty quantification, interpretability, and AI asset discovery.
 
 ## Experience
 

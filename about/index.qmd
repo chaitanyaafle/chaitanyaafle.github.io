@@ -1,6 +1,6 @@
 ---
 title: "About"
-description: "About Chaitanya Afle, an AI scientist with a physics PhD working on LLM post-training, reinforcement learning and evaluation."
+description: "About Chaitanya Afle, an AI scientist with a physics PhD working on LLM post-training, evaluation, and AI safety and security."
 aliases:
   - ../blog/about.html
 ---
@@ -9,7 +9,18 @@ I'm an AI scientist with a PhD in physics. I train, evaluate and ship language m
 
 My PhD at Syracuse University was in astrophysics data analysis. I worked on Bayesian inference, deep learning and signal processing, which led to 6 peer-reviewed journal articles (see [Research](../research/index.qmd)). Before that, I did an MS-BS dual degree in physics at IISER Pune.
 
-In my own research, I study what RL with verifiable rewards actually does to small reasoning models: training dynamics, weight-space structure and model merging. I'm also interested in calibrated uncertainty for LLM safety. Some side projects: an [uncertainty-aware safety monitor](../projects/hedgehog/index.qmd), and RL agents that [learn Battleship strategy on their own](../blog/posts/battleship-rl/index.qmd).
+In my own research, I study what RL with verifiable rewards actually does to small reasoning models: training dynamics, weight-space structure and model merging. Some side projects: RL agents that [learn Battleship strategy on their own](../blog/posts/battleship-rl/index.qmd), and structured reasoning with GRPO.
+
+## AI safety and security
+
+More and more, the question I care about is whether we can trust what a model does, and know when not to. That thread runs through my work:
+
+- **Securing AI in the enterprise.** At Cranium AI I build the models and the 50K-sample benchmark for discovering AI assets in codebases, and I defined the taxonomy (models, agents, prompts, tools, datasets) the next products are built on. You can't secure what you can't see.
+- **Monitoring and uncertainty.** [Hedgehog](../projects/hedgehog/index.qmd) is an LLM safety monitor that pairs conformal prediction with activation-based anomaly detection, so it gives calibrated, coverage-guaranteed uncertainty instead of a bare label.
+- **Interpretability.** I use TransformerLens and weight-space analysis to see what post-training changes inside a model, in my [RLVR research](../projects/rlvr-analysis/index.qmd).
+- **Governance.** At BNY I led model governance for 5 AI systems: evaluation and accuracy-testing protocols, methodology reviews, and presentations to governance boards.
+
+I'm glad to talk with people working on AI safety and security research.
 
 ## This site
 

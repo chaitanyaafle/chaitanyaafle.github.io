@@ -1,17 +1,21 @@
 ---
 title: "Research"
-description: "Research and publications of Chaitanya Afle: RL with verifiable rewards, LLM post-training and evaluation; previously Bayesian inference and deep learning for astrophysics."
+description: "Research and publications of Chaitanya Afle: AI safety and security, RL with verifiable rewards, LLM post-training and evaluation; previously Bayesian inference and deep learning for astrophysics."
 ---
 
 [Google Scholar](https://scholar.google.com/citations?user=svQEVSEAAAAJ&hl=en){.btn .btn-primary .btn-sm} [GitHub](https://github.com/chaitanyaafle){.btn .btn-outline-secondary .btn-sm}
 
 ## Current interests
 
-LLM post-training (LoRA, SFT, GRPO), reinforcement learning with verifiable rewards, benchmark and evaluation design, and mechanistic analysis of training dynamics, plus calibrated uncertainty for LLM safety. Related projects:
+**AI safety and security.** Monitoring LLM behavior, calibrated and coverage-guaranteed uncertainty, interpretability of what training changes inside a model, and discovering and evaluating AI assets in real-world software.
 
-- [Mechanistic analysis of RLVR](../projects/rlvr-analysis/index.qmd): how RLVR transfers across tasks, and what it does in weight space.
+- [Hedgehog](../projects/hedgehog/index.qmd): an uncertainty-aware LLM safety monitor (conformal prediction + activation-based anomaly detection).
+- [Mechanistic analysis of RLVR](../projects/rlvr-analysis/index.qmd): weight-space analysis of what GRPO updates touch.
+
+**LLM post-training and evaluation.** LoRA, SFT and GRPO, reinforcement learning with verifiable rewards, reward design with verifiers, and benchmark design.
+
+- [Mechanistic analysis of RLVR](../projects/rlvr-analysis/index.qmd): how RLVR transfers across tasks, and why learning rate matters more than scale.
 - [Structured reasoning via RL](../projects/structured-reasoning/index.qmd)
-- [Hedgehog](../projects/hedgehog/index.qmd)
 - [Battleship agents](../projects/battleships/index.qmd)
 
 ## PhD research

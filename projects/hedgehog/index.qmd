@@ -1,7 +1,7 @@
 ---
 title: "Hedgehog"
 description: "An uncertainty-aware LLM safety monitor: conformal prediction plus activation-based anomaly detection, for calibrated uncertainty on LLM outputs."
-order: 3
+order: 2
 categories: [ai-safety, uncertainty, llm]
 ---
 
